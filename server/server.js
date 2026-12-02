@@ -12,9 +12,14 @@ var CLAUDE_MODEL = process.env.CLAUDE_MODEL || 'claude-sonnet-5-5';
 var ANTHROPIC_MESSAGES_URL = 'https://api.anthropic.com/v1/messages';
 var MAX_BODY_BYTES = 12 * 1024 * 1024;
 
+var APPLICATIONS_FILE = path.join(ROOT, 'data', 'applications.json');
+var REVIEW_STATUSES = ['new', 'in-review', 'ready', 'returned'];
+
 var STATIC_FILES = {
     '/app.css': { file: 'web/app.css', type: 'text/css; charset=utf-8' },
-    '/app.js': { file: 'web/app.js', type: 'application/javascript; charset=utf-8' }
+    '/app.js': { file: 'web/app.js', type: 'application/javascript; charset=utf-8' },
+    '/review.css': { file: 'web/review.css', type: 'text/css; charset=utf-8' },
+    '/review.js': { file: 'web/review.js', type: 'application/javascript; charset=utf-8' }
 };
 
 function readText(relativePath) {
@@ -24,9 +29,10 @@ function readText(relativePath) {
 function renderPage() {
     return '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
         '<meta name="viewport" content="width=device-width, initial-scale=1">' +
-        '<title>Document Intake</title><link rel="stylesheet" href="/app.css"></head><body>' +
+        '<title>Document Intake</title><link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/review.css"></head><body>' +
         readText('web/app.html') +
-        '<script src="/app.js"></script></body></html>';
+        readText('web/review.html') +
+        '<script src="/app.js"></script><script src="/review.js"></script></body></html>';
 }
 
 function send(res, status, type, body) {
@@ -54,6 +60,28 @@ function readBody(req) {
         req.on('end', function () { resolve(Buffer.concat(chunks).toString('utf8')); });
         req.on('error', reject);
     });
+}
+
+function readApplications() {
+    return JSON.parse(fs.readFileSync(APPLICATIONS_FILE, 'utf8'));
+}
+
+function listApplications() {
+    return { success: true, data: { applications: readApplications() } };
+}
+
+function reviewApplication(input) {
+    var id = typeof input.id === 'string' ? input.id : '';
+    var status = typeof input.status === 'string' ? input.status : '';
+    if (!id || REVIEW_STATUSES.indexOf(status) === -1) { return refuse('BAD_INPUT', 'Choose an application and a decision.'); }
+    var applications = readApplications();
+    var target = applications.filter(function (item) { return item.id === id; })[0];
+    if (!target) { return refuse('NOT_FOUND', 'That application could not be found.'); }
+    target.status = status;
+    target.note = typeof input.note === 'string' ? input.note.replace(/\s+/g, ' ').trim().slice(0, 280) : '';
+    target.reviewedAt = new Date().toISOString();
+    fs.writeFileSync(APPLICATIONS_FILE, JSON.stringify(applications, null, 2) + '\n');
+    return { success: true, data: { id: id, status: target.status, note: target.note, reviewedAt: target.reviewedAt } };
 }
 
 function listProgrammes() {
@@ -87,6 +115,8 @@ async function handleIntake(req, res) {
         return;
     }
     if (input.action === 'programmes') { sendJson(res, 200, listProgrammes()); return; }
+    if (input.action === 'applications') { sendJson(res, 200, listApplications()); return; }
+    if (input.action === 'review') { sendJson(res, 200, reviewApplication(input)); return; }
     if (input.action === 'read') {
         try {
             sendJson(res, 200, await readDocument(input));
