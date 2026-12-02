@@ -1,0 +1,12 @@
+{
+  "name": "dbj-document-intake",
+  "version": "1.0.0",
+  "description": "Phone photos and PDFs of a small business's papers in; a clean, structured loan application out.",
+  "license": "MIT",
+  "scripts": {
+    "start": "node server/server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
