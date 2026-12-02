@@ -39,13 +39,11 @@ function buildUserPrompt(lang, fileName) {
 
 function answerText(answer) {
     if (typeof answer === 'string') { return answer; }
-    if (answer && answer.choices && answer.choices[0] && answer.choices[0].message) {
-        return answer.choices[0].message.content || '';
-    }
-    if (answer && typeof answer.content === 'string') { return answer.content; }
-    if (answer && typeof answer.text === 'string') { return answer.text; }
-    if (answer && typeof answer.response === 'string') { return answer.response; }
-    return '';
+    if (!answer || !Array.isArray(answer.content)) { return ''; }
+    return answer.content
+        .filter(function (block) { return block && block.type === 'text' && typeof block.text === 'string'; })
+        .map(function (block) { return block.text; })
+        .join('');
 }
 
 function parseModelJson(answer) {
@@ -94,14 +92,16 @@ function readDataUrl(image) {
     return match ? { dataUrl: dataUrl, mime: match[1] } : null;
 }
 
-function buildMessages(input, picture) {
-    var content = [{ type: 'text', text: buildUserPrompt(input.lang, input.fileName) }];
-    if (picture.mime === 'application/pdf') {
-        content.push({ type: 'file', file: { filename: String(input.fileName || 'document.pdf').slice(0, 80), file_data: picture.dataUrl } });
-    } else {
-        content.push({ type: 'image_url', image_url: { url: picture.dataUrl } });
-    }
-    return [{ role: 'system', content: SYSTEM_PROMPT }, { role: 'user', content: content }];
+function buildClaudeRequest(input, picture, model) {
+    var source = { type: 'base64', media_type: picture.mime, data: picture.dataUrl.slice(picture.dataUrl.indexOf(',') + 1) };
+    var page = picture.mime === 'application/pdf' ? { type: 'document', source: source } : { type: 'image', source: source };
+    return {
+        model: model,
+        max_tokens: 1400,
+        temperature: 0,
+        system: SYSTEM_PROMPT,
+        messages: [{ role: 'user', content: [page, { type: 'text', text: buildUserPrompt(input.lang, input.fileName) }] }]
+    };
 }
 
 module.exports = {
@@ -113,5 +113,5 @@ module.exports = {
     parseModelJson: parseModelJson,
     normalizeDocument: normalizeDocument,
     readDataUrl: readDataUrl,
-    buildMessages: buildMessages
+    buildClaudeRequest: buildClaudeRequest
 };
