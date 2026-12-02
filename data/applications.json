@@ -1,0 +1,351 @@
+[
+  {
+    "id": "app-001",
+    "status": "new",
+    "note": "",
+    "reviewedAt": "",
+    "record": {
+      "applicant": "Marcia Campbell",
+      "business": "Campbell's Bakery & Pastry",
+      "parish": "St. Elizabeth",
+      "programme": "recovery",
+      "programmeTitle": "Hurricane Melissa business recovery",
+      "amount": 1800000,
+      "partner": "Partner bank, Santa Cruz branch",
+      "submittedAt": "2026-12-02T09:14:00-05:00",
+      "papersRead": 6,
+      "needed": [
+        "Photos of the damage"
+      ],
+      "disagreements": [
+        {
+          "field": "Full name",
+          "values": [
+            "CAMPBELL on the national ID",
+            "CAMBELL on the TRN card"
+          ]
+        }
+      ],
+      "fields": [
+        {
+          "label": "TRN",
+          "value": "104-552-918",
+          "source": "TRN card"
+        },
+        {
+          "label": "Business registration",
+          "value": "BN 2019/04411",
+          "source": "Registration certificate"
+        },
+        {
+          "label": "Average monthly deposits",
+          "value": "J$612,000",
+          "source": "Bank statement"
+        },
+        {
+          "label": "Repair estimate",
+          "value": "J$1,740,000",
+          "source": "Repair quote"
+        }
+      ]
+    }
+  },
+  {
+    "id": "app-002",
+    "status": "ready",
+    "note": "Every paper agrees and the guarantee checklist is complete.",
+    "reviewedAt": "2026-12-02T10:02:00-05:00",
+    "record": {
+      "applicant": "Devon Thompson",
+      "business": "Thompson Auto Works",
+      "parish": "Clarendon",
+      "programme": "guarantee",
+      "programmeTitle": "Small business loan with a DBJ guarantee",
+      "amount": 2500000,
+      "partner": "Credit union, May Pen",
+      "submittedAt": "2026-12-01T15:40:00-05:00",
+      "papersRead": 7,
+      "needed": [],
+      "disagreements": [],
+      "fields": [
+        {
+          "label": "TRN",
+          "value": "117-830-264",
+          "source": "TRN card"
+        },
+        {
+          "label": "Business registration",
+          "value": "BN 2016/10872",
+          "source": "Registration certificate"
+        },
+        {
+          "label": "Average monthly deposits",
+          "value": "J$1,180,000",
+          "source": "Bank statement"
+        },
+        {
+          "label": "Tax compliance",
+          "value": "Valid to 31 Mar 2027",
+          "source": "Tax compliance certificate"
+        }
+      ]
+    }
+  },
+  {
+    "id": "app-003",
+    "status": "in-review",
+    "note": "",
+    "reviewedAt": "",
+    "record": {
+      "applicant": "Shanique Brown",
+      "business": "Blue Mountain Agro Processors",
+      "parish": "St. Andrew",
+      "programme": "orbit",
+      "programmeTitle": "ORBIT loan for priority sectors",
+      "amount": 12000000,
+      "partner": "Partner bank, Half Way Tree branch",
+      "submittedAt": "2026-12-01T11:25:00-05:00",
+      "papersRead": 6,
+      "needed": [
+        "Tax compliance certificate"
+      ],
+      "disagreements": [],
+      "fields": [
+        {
+          "label": "TRN",
+          "value": "121-447-390",
+          "source": "TRN card"
+        },
+        {
+          "label": "Company number",
+          "value": "98114",
+          "source": "Certificate of incorporation"
+        },
+        {
+          "label": "Annual sales",
+          "value": "J$46,300,000",
+          "source": "Financial statements"
+        },
+        {
+          "label": "Sector",
+          "value": "Agro-processing",
+          "source": "Business plan"
+        }
+      ]
+    }
+  },
+  {
+    "id": "app-004",
+    "status": "returned",
+    "note": "The bank statement covers one month; the recovery programme asks for three.",
+    "reviewedAt": "2026-12-02T08:47:00-05:00",
+    "record": {
+      "applicant": "Andre Williams",
+      "business": "Seaside Fish Fry",
+      "parish": "Westmoreland",
+      "programme": "recovery",
+      "programmeTitle": "Hurricane Melissa business recovery",
+      "amount": 950000,
+      "partner": "Microfinance partner, Savanna-la-Mar",
+      "submittedAt": "2026-11-30T16:05:00-05:00",
+      "papersRead": 5,
+      "needed": [
+        "Bank statements for three months",
+        "Proof of address"
+      ],
+      "disagreements": [],
+      "fields": [
+        {
+          "label": "TRN",
+          "value": "108-993-541",
+          "source": "TRN card"
+        },
+        {
+          "label": "Business registration",
+          "value": "BN 2021/00937",
+          "source": "Registration certificate"
+        },
+        {
+          "label": "Repair estimate",
+          "value": "J$905,000",
+          "source": "Repair quote"
+        }
+      ]
+    }
+  },
+  {
+    "id": "app-005",
+    "status": "new",
+    "note": "",
+    "reviewedAt": "",
+    "record": {
+      "applicant": "Keisha Reid",
+      "business": "Reid's Hardware & Supplies",
+      "parish": "Manchester",
+      "programme": "guarantee",
+      "programmeTitle": "Small business loan with a DBJ guarantee",
+      "amount": 4200000,
+      "partner": "Partner bank, Mandeville branch",
+      "submittedAt": "2026-12-02T10:31:00-05:00",
+      "papersRead": 7,
+      "needed": [],
+      "disagreements": [
+        {
+          "field": "Business name",
+          "values": [
+            "Reid's Hardware & Supplies on the registration",
+            "Reid Hardware & Supply on the bank statement"
+          ]
+        }
+      ],
+      "fields": [
+        {
+          "label": "TRN",
+          "value": "113-205-677",
+          "source": "TRN card"
+        },
+        {
+          "label": "Business registration",
+          "value": "BN 2014/06218",
+          "source": "Registration certificate"
+        },
+        {
+          "label": "Average monthly deposits",
+          "value": "J$2,340,000",
+          "source": "Bank statement"
+        },
+        {
+          "label": "Tax compliance",
+          "value": "Valid to 30 Jun 2027",
+          "source": "Tax compliance certificate"
+        }
+      ]
+    }
+  },
+  {
+    "id": "app-006",
+    "status": "ready",
+    "note": "Strong cash flow; complete ORBIT file.",
+    "reviewedAt": "2026-12-01T17:20:00-05:00",
+    "record": {
+      "applicant": "Omar Gordon",
+      "business": "Gordon Solar Installations",
+      "parish": "St. James",
+      "programme": "orbit",
+      "programmeTitle": "ORBIT loan for priority sectors",
+      "amount": 18500000,
+      "partner": "Partner bank, Montego Bay branch",
+      "submittedAt": "2026-12-01T09:10:00-05:00",
+      "papersRead": 8,
+      "needed": [],
+      "disagreements": [],
+      "fields": [
+        {
+          "label": "TRN",
+          "value": "126-381-002",
+          "source": "TRN card"
+        },
+        {
+          "label": "Company number",
+          "value": "104552",
+          "source": "Certificate of incorporation"
+        },
+        {
+          "label": "Annual sales",
+          "value": "J$71,800,000",
+          "source": "Financial statements"
+        },
+        {
+          "label": "Sector",
+          "value": "Renewable energy",
+          "source": "Business plan"
+        }
+      ]
+    }
+  },
+  {
+    "id": "app-007",
+    "status": "in-review",
+    "note": "",
+    "reviewedAt": "",
+    "record": {
+      "applicant": "Tamika Francis",
+      "business": "Francis Day Care Centre",
+      "parish": "St. Catherine",
+      "programme": "guarantee",
+      "programmeTitle": "Small business loan with a DBJ guarantee",
+      "amount": 1200000,
+      "partner": "Credit union, Spanish Town",
+      "submittedAt": "2026-12-02T07:55:00-05:00",
+      "papersRead": 5,
+      "needed": [
+        "Business registration certificate"
+      ],
+      "disagreements": [],
+      "fields": [
+        {
+          "label": "TRN",
+          "value": "109-664-185",
+          "source": "TRN card"
+        },
+        {
+          "label": "Average monthly deposits",
+          "value": "J$488,000",
+          "source": "Bank statement"
+        },
+        {
+          "label": "Tax compliance",
+          "value": "Valid to 31 Jan 2027",
+          "source": "Tax compliance certificate"
+        }
+      ]
+    }
+  },
+  {
+    "id": "app-008",
+    "status": "new",
+    "note": "",
+    "reviewedAt": "",
+    "record": {
+      "applicant": "Ricardo Henry",
+      "business": "Henry's Cocoa Farm",
+      "parish": "St. Mary",
+      "programme": "recovery",
+      "programmeTitle": "Hurricane Melissa business recovery",
+      "amount": 3100000,
+      "partner": "Microfinance partner, Port Maria",
+      "submittedAt": "2026-12-02T11:02:00-05:00",
+      "papersRead": 4,
+      "needed": [
+        "Photos of the damage",
+        "Repair quote"
+      ],
+      "disagreements": [
+        {
+          "field": "Farm acreage",
+          "values": [
+            "12 acres on the farmer registration",
+            "9 acres on the insurance schedule"
+          ]
+        }
+      ],
+      "fields": [
+        {
+          "label": "TRN",
+          "value": "118-247-930",
+          "source": "TRN card"
+        },
+        {
+          "label": "Farmer registration",
+          "value": "RADA 0447812",
+          "source": "Farmer registration card"
+        },
+        {
+          "label": "Insured value",
+          "value": "J$2,900,000",
+          "source": "Insurance schedule"
+        }
+      ]
+    }
+  }
+]
