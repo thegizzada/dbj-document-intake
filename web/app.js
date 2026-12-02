@@ -67,6 +67,9 @@
             loading: "Loading programmes",
             loadFailed: "The programmes could not be loaded. Check the connection and reload.",
             desk: "Partner desk",
+            deskReview: "DBJ analyst",
+            menuApply: "Prepare application",
+            menuReview: "Review queue",
             questionEyebrow: "Application readiness",
             question: "Is this application ready to send?",
             answerReady: "Yes. Everything this programme asks for is here.",
@@ -168,6 +171,9 @@
             loading: "Chargement des programmes",
             loadFailed: "Les programmes n'ont pas pu être chargés. Vérifiez la connexion et rechargez.",
             desk: "Guichet partenaire",
+            deskReview: "Analyste DBJ",
+            menuApply: "Préparer une demande",
+            menuReview: "Demandes à examiner",
             questionEyebrow: "État de la demande",
             question: "Cette demande est-elle prête à envoyer ?",
             answerReady: "Oui. Tout ce que demande ce programme est là.",
@@ -269,6 +275,9 @@
             loading: "Ap chaje pwogram yo",
             loadFailed: "Nou pa t ka chaje pwogram yo. Tcheke koneksyon an epi rechaje paj la.",
             desk: "Biwo patnè",
+            deskReview: "Analis DBJ",
+            menuApply: "Prepare yon demann",
+            menuReview: "Demann pou revize",
             questionEyebrow: "Kote demann nan ye",
             question: "Èske demann sa a pare pou voye?",
             answerReady: "Wi. Tout sa pwogram sa a mande la.",
@@ -370,6 +379,9 @@
             loading: "Cargando los programas",
             loadFailed: "No se pudieron cargar los programas. Revise la conexión y vuelva a cargar.",
             desk: "Mostrador del socio",
+            deskReview: "Analista del DBJ",
+            menuApply: "Preparar solicitud",
+            menuReview: "Solicitudes por revisar",
             questionEyebrow: "Estado de la solicitud",
             question: "¿Está lista esta solicitud para enviar?",
             answerReady: "Sí. Está todo lo que pide este programa.",
@@ -1104,6 +1116,26 @@
         renderForm(application);
     }
 
+    var currentView = 'apply';
+
+    function showView(view) {
+        currentView = view === 'review' ? 'review' : 'apply';
+        document.documentElement.setAttribute('data-dbj-view', currentView);
+        var root = byId('dbji');
+        if (!root) { return; }
+        var desk = root.querySelector('.dbji-desk');
+        if (desk) {
+            desk.setAttribute('data-i18n', currentView === 'review' ? 'deskReview' : 'desk');
+            desk.textContent = t(desk.getAttribute('data-i18n'));
+        }
+        var items = root.querySelectorAll('.dbji-menu-item');
+        for (var i = 0; i < items.length; i++) {
+            if (items[i].getAttribute('data-view') === currentView) { items[i].setAttribute('aria-current', 'page'); }
+            else { items[i].removeAttribute('aria-current'); }
+        }
+        if (root.getBoundingClientRect().top < 0) { root.scrollIntoView({ block: 'start' }); }
+    }
+
     function setLang(lang) {
         state.lang = I18N[lang] ? lang : 'en';
         save();
@@ -1150,7 +1182,8 @@
         download: download,
         copy: copy,
         print: print,
-        startOver: startOver
+        startOver: startOver,
+        showView: showView
     };
 
     window.ononline = function () { pump(); render(); };
@@ -1163,6 +1196,7 @@
         }
         restore();
         render();
+        showView(currentView);
         loadProgrammes();
     }
 
