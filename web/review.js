@@ -54,6 +54,13 @@
             box.appendChild(el('dd', '', counts[pair[0]]));
             stats.appendChild(box);
         });
+        var badge = byId('dbji-menu-count');
+        if (badge) {
+            var waiting = counts['new'] + counts['in-review'];
+            badge.textContent = String(waiting);
+            badge.hidden = waiting === 0;
+            badge.setAttribute('title', waiting + ' waiting for a decision');
+        }
     }
 
     function visibleApplications() {
