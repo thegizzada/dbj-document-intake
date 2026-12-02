@@ -1,0 +1,82 @@
+<div id="dbji" class="dbji">
+  <header class="dbji-bar">
+    <div class="dbji-brand">
+      <span class="dbji-glyph" aria-hidden="true"></span>
+      <div class="dbji-brand-text">
+        <span class="dbji-name" data-i18n="appName">Document Intake</span>
+        <span class="dbji-desk" data-i18n="desk">Partner desk</span>
+      </div>
+    </div>
+    <label class="dbji-lang">
+      <span class="dbji-sr" data-i18n="language">Language</span>
+      <select id="dbji-lang" onchange="DBJIntake.setLang(this.value)">
+        <option value="en">EN</option>
+        <option value="fr">FR</option>
+        <option value="ht">HT</option>
+        <option value="es">ES</option>
+      </select>
+    </label>
+  </header>
+
+  <div id="dbji-banner" class="dbji-banner" role="status" hidden></div>
+
+  <main class="dbji-console">
+    <section class="dbji-verdict" aria-labelledby="dbji-question">
+      <div>
+        <p class="dbji-eyebrow" data-i18n="questionEyebrow">Application readiness</p>
+        <h1 id="dbji-question" class="dbji-question" data-i18n="question">Is this application ready to send?</h1>
+        <p id="dbji-answer" class="dbji-answer"></p>
+      </div>
+      <dl id="dbji-metrics" class="dbji-metrics"></dl>
+      <div id="dbji-next" class="dbji-next" hidden></div>
+    </section>
+
+    <section class="dbji-pane dbji-pane-papers" aria-labelledby="dbji-papers-title">
+      <div class="dbji-pane-head">
+        <h2 id="dbji-papers-title" class="dbji-pane-title" data-i18n="papersTitle">Papers</h2>
+        <label class="dbji-programme">
+          <span class="dbji-programme-label" data-i18n="programme">Programme</span>
+          <select id="dbji-programme" onchange="DBJIntake.pickProgramme(this.value)"></select>
+        </label>
+      </div>
+      <p id="dbji-programme-summary" class="dbji-programme-summary"></p>
+      <div class="dbji-drop">
+        <p class="dbji-drop-copy" data-i18n="dropCopy">Photograph each page, or add photos and PDFs you already have. Every paper is read for you.</p>
+        <div class="dbji-drop-actions">
+          <label class="dbji-btn dbji-btn-primary">
+            <input class="dbji-file" type="file" accept="image/*" capture="environment" onchange="DBJIntake.addFiles(this)">
+            <span data-i18n="takePhoto">Take a photo</span>
+          </label>
+          <label class="dbji-btn">
+            <input class="dbji-file" type="file" accept="image/*,application/pdf" multiple onchange="DBJIntake.addFiles(this)">
+            <span data-i18n="addFiles">Add files</span>
+          </label>
+        </div>
+      </div>
+      <ul id="dbji-docs" class="dbji-queue"></ul>
+      <div class="dbji-required">
+        <h3 class="dbji-subtitle" data-i18n="requiredTitle">What this programme asks for</h3>
+        <ol id="dbji-needs" class="dbji-checklist"></ol>
+      </div>
+    </section>
+
+    <section class="dbji-pane dbji-pane-application" aria-labelledby="dbji-app-title">
+      <div class="dbji-pane-head">
+        <h2 id="dbji-app-title" class="dbji-pane-title" data-i18n="applicationTitle">Application</h2>
+        <span class="dbji-pane-note" data-i18n="applicationNote">Filled from the papers. Click a value to correct it.</span>
+      </div>
+      <div id="dbji-form" class="dbji-ledger"></div>
+      <div class="dbji-approve">
+        <button type="button" id="dbji-approve" class="dbji-btn dbji-btn-primary" onclick="DBJIntake.download()" data-i18n="approveExport">Approve and export</button>
+        <button type="button" class="dbji-btn" onclick="DBJIntake.copy()" data-i18n="copy">Copy JSON</button>
+        <button type="button" class="dbji-btn" onclick="DBJIntake.print()" data-i18n="print">Print</button>
+        <button type="button" class="dbji-btn dbji-btn-quiet" onclick="DBJIntake.startOver()" data-i18n="startOver">New application</button>
+      </div>
+      <p class="dbji-fineprint" data-i18n="settingsNote">Programme checklists are settings, not code: each institution sets its own.</p>
+    </section>
+  </main>
+
+  <footer class="dbji-foot" data-i18n="footer">Open source and free for every institution in the region. Built to work on a weak signal.</footer>
+  <div id="dbji-print" class="dbji-print"></div>
+  <div id="dbji-toast" class="dbji-toast" role="status" aria-live="polite"></div>
+</div>
