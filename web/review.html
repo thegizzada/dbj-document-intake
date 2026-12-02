@@ -1,0 +1,23 @@
+<section class="dbjr" id="dbjr" aria-labelledby="dbjr-title">
+  <header class="dbjr-head">
+    <div class="dbjr-head-text">
+      <p class="dbjr-kicker">For the DBJ analyst</p>
+      <h2 id="dbjr-title">Review queue</h2>
+      <p class="dbjr-sub">Every application a partner institution sends in: what its papers say, where they disagree, and what is still missing. These are sample applications from fictional businesses.</p>
+    </div>
+    <dl class="dbjr-stats" id="dbjr-stats" aria-live="polite"></dl>
+  </header>
+  <div class="dbjr-filters" id="dbjr-filters" role="group" aria-label="Show applications">
+    <button type="button" class="dbjr-filter is-on" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" class="dbjr-filter" data-filter="new" aria-pressed="false">New</button>
+    <button type="button" class="dbjr-filter" data-filter="in-review" aria-pressed="false">In review</button>
+    <button type="button" class="dbjr-filter" data-filter="ready" aria-pressed="false">Ready for credit</button>
+    <button type="button" class="dbjr-filter" data-filter="returned" aria-pressed="false">Returned</button>
+  </div>
+  <div class="dbjr-body">
+    <ol class="dbjr-list" id="dbjr-list" aria-label="Applications"><li class="dbjr-loading">Loading applications…</li></ol>
+    <article class="dbjr-detail" id="dbjr-detail" aria-live="polite">
+      <p class="dbjr-empty">Choose an application to review it.</p>
+    </article>
+  </div>
+</section>
