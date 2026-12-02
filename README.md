@@ -30,6 +30,10 @@ Document Intake opens that one door all the way for the person at the desk: **th
 
 The three programme checklists shipped here are illustrative examples for the demo. Replace them with each programme's published requirements.
 
+## The analyst's review queue
+
+Below the intake sits the DBJ analyst's review queue: every application a partner institution has sent, with its readiness, what is still needed and where its papers differ. Opening one shows each value beside the paper it came from, and the analyst records a decision (ready for credit review, returned for papers, or in review) with a note for the institution. The repository ships eight sample applications from fictional businesses in `data/applications.json`, and decisions are saved back to that file.
+
 ## Run it yourself
 
 Each paper is read by Claude through the Anthropic API. You need Node.js 18 or newer and an Anthropic API key. There are no other dependencies and no build step.
