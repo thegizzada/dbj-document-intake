@@ -7,6 +7,15 @@
         <span class="dbji-desk" data-i18n="desk">Partner desk</span>
       </div>
     </div>
+    <nav class="dbji-menu" aria-label="Main menu">
+      <button type="button" class="dbji-menu-item" data-view="apply" aria-current="page" onclick="DBJIntake.showView('apply')">
+        <span data-i18n="menuApply">Prepare application</span>
+      </button>
+      <button type="button" class="dbji-menu-item" data-view="review" onclick="DBJIntake.showView('review')">
+        <span data-i18n="menuReview">Review queue</span>
+        <span id="dbji-menu-count" class="dbji-menu-count" hidden></span>
+      </button>
+    </nav>
     <label class="dbji-lang">
       <span class="dbji-sr" data-i18n="language">Language</span>
       <select id="dbji-lang" onchange="DBJIntake.setLang(this.value)">
