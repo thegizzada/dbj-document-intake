@@ -32,19 +32,18 @@ The three programme checklists shipped here are illustrative examples for the de
 
 ## Run it yourself
 
-You need Node.js 18 or newer and an API key for a vision model that speaks the OpenAI chat completions API. There are no other dependencies and no build step.
+Each paper is read by Claude through the Anthropic API. You need Node.js 18 or newer and an Anthropic API key. There are no other dependencies and no build step.
 
 ```bash
-AI_API_KEY=your-key node server/server.js
+ANTHROPIC_API_KEY=your-key node server/server.js
 ```
 
 Then open http://localhost:8080.
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `AI_API_KEY` | none | Key for the model provider. Without it the app runs, and the papers are not read. |
-| `AI_MODEL` | `gpt-4o-mini` | Any vision model on an OpenAI-compatible endpoint. PDFs need a model that accepts file input. |
-| `AI_BASE_URL` | `https://api.openai.com/v1` | Point at another OpenAI-compatible provider, or your own server. |
+| `ANTHROPIC_API_KEY` | none | Your Anthropic API key. Without it the app runs, and the papers are not read. |
+| `CLAUDE_MODEL` | `claude-sonnet-5-5` | The Claude model that reads each photo or PDF. |
 | `PORT` | `8080` | Port to listen on. |
 
 ## Run it under another host
