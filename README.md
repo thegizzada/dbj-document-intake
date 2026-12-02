@@ -32,7 +32,7 @@ The three programme checklists shipped here are illustrative examples for the de
 
 ## The analyst's review queue
 
-Below the intake sits the DBJ analyst's review queue: every application a partner institution has sent, with its readiness, what is still needed and where its papers differ. Opening one shows each value beside the paper it came from, and the analyst records a decision (ready for credit review, returned for papers, or in review) with a note for the institution. The repository ships eight sample applications from fictional businesses in `data/applications.json`, and decisions are saved back to that file.
+The main menu in the header switches between preparing an application and the DBJ analyst's review queue. The queue lists each application with its readiness, what is still needed and where its papers differ. Opening one shows each value beside the paper it came from, and the analyst records a decision (ready for credit review, returned for papers, or in review) with a note for the institution. The repository ships eight sample applications from fictional businesses in `data/applications.json`, and decisions are saved back to that file.
 
 ## Run it yourself
 
@@ -52,19 +52,24 @@ Then open http://localhost:8080.
 
 ## Run it under another host
 
-The page reads documents through one hook. When the hosting page defines `window.DBJIntakeHost.call(payload)`, the app hands each request to it; otherwise it posts to `/api/intake` on its own server. Any host that answers the same two actions (`programmes` and `read`) can run the page unchanged, and `server/extraction.js` holds the reading prompt and the checks on what comes back for whichever host you write.
+The page reads documents through one hook. When the hosting page defines `window.DBJIntakeHost.call(payload)`, the app hands each request to it; otherwise it posts to `/api/intake` on its own server. Any host that answers the same actions (`programmes` and `read` for the intake, `applications` and `review` for the queue) can run the page unchanged, and `server/extraction.js` holds the reading prompt and the checks on what comes back for whichever host you write.
 
 ## How it is put together
 
 ```text
 web/
-  app.html      the screens (plain HTML)
+  app.html      the intake screens and the header menu (plain HTML)
   app.css       the styles
-  app.js        everything on the page: languages, photo shrinking, the reading queue,
+  app.js        everything on the intake: languages, photo shrinking, the reading queue,
                 merging fields across papers, the programme checklist, export
+  review.html   the analyst's review queue
+  review.css    its styles
+  review.js     listing and filtering applications, and recording decisions
 server/
-  server.js     a zero-dependency Node server: serves the page and reads documents
+  server.js     a zero-dependency Node server: serves the page, reads documents and
+                keeps the review queue
   extraction.js the reading prompt and the normaliser any host can share
+data/applications.json   the sample applications in the review queue
 programmes.json          the programme settings
 docs/dbj-intake-v1.md    the export format
 ```
@@ -73,11 +78,12 @@ docs/dbj-intake-v1.md    the export format
 
 - Only the last four digits of a bank account are ever extracted.
 - The page keeps the application in session storage, which is cleared when the tab closes. Nothing is kept on a shared device afterwards.
-- The self-hosted server stores nothing. It passes each image to the model you configure and returns the fields.
+- The intake stores nothing on the server. It passes each paper to Claude and returns the fields.
+- The review queue keeps its applications and the analyst's decisions in `data/applications.json`.
 
 ## Not built yet
 
-- A shared queue where a bank officer saves applications and DBJ picks them up.
+- Sending a finished application from the intake straight into the review queue. Today the queue reads its applications from `data/applications.json`.
 - Splitting long PDFs page by page for models without file input.
 - Automatic sync between a hosted copy of the app and this repository.
 
