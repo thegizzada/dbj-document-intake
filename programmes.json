@@ -1,0 +1,214 @@
+[
+  {
+    "id": "recovery",
+    "order": 1,
+    "title": "Hurricane Melissa business recovery loan",
+    "config": {
+      "names": {
+        "en": "Hurricane Melissa business recovery loan",
+        "fr": "Prêt de relance après l'ouragan Melissa",
+        "ht": "Prè pou rebati biznis apre siklòn Melissa",
+        "es": "Préstamo de recuperación tras el huracán Melissa"
+      },
+      "summary": {
+        "en": "For small businesses that lost premises, equipment or stock in Hurricane Melissa. Applied for through a partner bank or microfinance institution.",
+        "fr": "Pour les petites entreprises qui ont perdu leurs locaux, leur matériel ou leur stock lors de l'ouragan Melissa. La demande se fait par une banque ou une institution de microfinance partenaire.",
+        "ht": "Pou ti biznis ki te pèdi lokal, ekipman oswa machandiz nan siklòn Melissa. Ou fè demann lan atravè yon bank oswa yon enstitisyon mikwofinans patnè.",
+        "es": "Para pequeñas empresas que perdieron local, equipo o inventario en el huracán Melissa. Se solicita a través de un banco o una institución de microfinanzas socia."
+      },
+      "requirements": [
+        {
+          "key": "identity",
+          "anyOf": [
+            "national_id",
+            "drivers_licence",
+            "passport"
+          ]
+        },
+        {
+          "key": "trn",
+          "anyOf": [
+            "trn_card",
+            "drivers_licence"
+          ],
+          "field": "trn"
+        },
+        {
+          "key": "address",
+          "anyOf": [
+            "utility_bill",
+            "bank_statement"
+          ]
+        },
+        {
+          "key": "registration",
+          "anyOf": [
+            "business_registration"
+          ]
+        },
+        {
+          "key": "statement",
+          "anyOf": [
+            "bank_statement"
+          ]
+        },
+        {
+          "key": "damage",
+          "anyOf": [
+            "damage_photo"
+          ]
+        },
+        {
+          "key": "quote",
+          "anyOf": [
+            "invoice_or_quote"
+          ]
+        }
+      ],
+      "checks": {
+        "idNotExpired": true,
+        "statementMaxAgeDays": 90
+      },
+      "note": "Illustrative checklist for the demo. Edit these settings to match the programme's published requirements."
+    }
+  },
+  {
+    "id": "orbit",
+    "order": 2,
+    "title": "ORBIT loan for priority sectors",
+    "config": {
+      "names": {
+        "en": "ORBIT loan for priority sectors (up to J$30M, no collateral)",
+        "fr": "Prêt ORBIT pour les secteurs prioritaires (jusqu'à 30 M J$, sans garantie)",
+        "ht": "Prè ORBIT pou sektè priyorite (jiska 30 milyon J$, san garanti)",
+        "es": "Préstamo ORBIT para sectores prioritarios (hasta J$30 M, sin garantía)"
+      },
+      "summary": {
+        "en": "Collateral-free financing of up to J$30 million for businesses in priority sectors, through a partner institution.",
+        "fr": "Financement sans garantie jusqu'à 30 millions J$ pour les entreprises des secteurs prioritaires, par une institution partenaire.",
+        "ht": "Finansman san garanti jiska 30 milyon J$ pou biznis nan sektè priyorite, atravè yon enstitisyon patnè.",
+        "es": "Financiamiento sin garantía de hasta J$30 millones para empresas de sectores prioritarios, a través de una institución socia."
+      },
+      "maxAmount": {
+        "value": 30000000,
+        "currency": "JMD"
+      },
+      "requirements": [
+        {
+          "key": "identity",
+          "anyOf": [
+            "national_id",
+            "drivers_licence",
+            "passport"
+          ]
+        },
+        {
+          "key": "trn",
+          "anyOf": [
+            "trn_card",
+            "drivers_licence"
+          ],
+          "field": "trn"
+        },
+        {
+          "key": "registration",
+          "anyOf": [
+            "business_registration"
+          ]
+        },
+        {
+          "key": "tcc",
+          "anyOf": [
+            "tax_compliance_certificate"
+          ]
+        },
+        {
+          "key": "financials",
+          "anyOf": [
+            "financial_statement"
+          ]
+        },
+        {
+          "key": "statement",
+          "anyOf": [
+            "bank_statement"
+          ]
+        }
+      ],
+      "checks": {
+        "idNotExpired": true,
+        "tccNotExpired": true,
+        "statementMaxAgeDays": 90
+      },
+      "note": "Illustrative checklist for the demo. Edit these settings to match the programme's published requirements."
+    }
+  },
+  {
+    "id": "guarantee",
+    "order": 3,
+    "title": "Small business loan with a DBJ guarantee",
+    "config": {
+      "names": {
+        "en": "Small business loan with a DBJ guarantee (up to 80%)",
+        "fr": "Prêt aux petites entreprises avec garantie de la DBJ (jusqu'à 80 %)",
+        "ht": "Prè pou ti biznis ak garanti DBJ (jiska 80 %)",
+        "es": "Préstamo para pequeñas empresas con garantía del DBJ (hasta el 80 %)"
+      },
+      "summary": {
+        "en": "A partner bank loan where a DBJ-managed guarantee can cover up to 80% of the loan, for businesses short of collateral.",
+        "fr": "Un prêt d'une banque partenaire dont une garantie gérée par la DBJ peut couvrir jusqu'à 80 %, pour les entreprises qui manquent de garanties.",
+        "ht": "Yon prè bank patnè kote yon garanti DBJ ka kouvri jiska 80 % prè a, pou biznis ki pa gen ase garanti.",
+        "es": "Un préstamo de un banco socio en el que una garantía gestionada por el DBJ puede cubrir hasta el 80 %, para empresas sin garantías suficientes."
+      },
+      "requirements": [
+        {
+          "key": "identity",
+          "anyOf": [
+            "national_id",
+            "drivers_licence",
+            "passport"
+          ]
+        },
+        {
+          "key": "trn",
+          "anyOf": [
+            "trn_card",
+            "drivers_licence"
+          ],
+          "field": "trn"
+        },
+        {
+          "key": "address",
+          "anyOf": [
+            "utility_bill",
+            "bank_statement"
+          ]
+        },
+        {
+          "key": "registration",
+          "anyOf": [
+            "business_registration"
+          ]
+        },
+        {
+          "key": "tcc",
+          "anyOf": [
+            "tax_compliance_certificate"
+          ]
+        },
+        {
+          "key": "statement",
+          "anyOf": [
+            "bank_statement"
+          ]
+        }
+      ],
+      "checks": {
+        "idNotExpired": true,
+        "tccNotExpired": true,
+        "statementMaxAgeDays": 90
+      },
+      "note": "Illustrative checklist for the demo. Edit these settings to match the programme's published requirements."
+    }
+  }
+]
