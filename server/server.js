@@ -7,9 +7,9 @@ var extraction = require('./extraction');
 
 var ROOT = path.resolve(__dirname, '..');
 var PORT = Number(process.env.PORT || 8080);
-var AI_BASE_URL = (process.env.AI_BASE_URL || 'https://api.openai.com/v1').replace(/\/+$/, '');
-var AI_API_KEY = process.env.AI_API_KEY || '';
-var AI_MODEL = process.env.AI_MODEL || 'gpt-4o-mini';
+var ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY || '';
+var CLAUDE_MODEL = process.env.CLAUDE_MODEL || 'claude-sonnet-5-5';
+var ANTHROPIC_MESSAGES_URL = 'https://api.anthropic.com/v1/messages';
 var MAX_BODY_BYTES = 12 * 1024 * 1024;
 
 var STATIC_FILES = {
@@ -64,17 +64,11 @@ function listProgrammes() {
 async function readDocument(input) {
     var picture = extraction.readDataUrl(input.image);
     if (!picture) { return refuse('BAD_INPUT', 'Send one photo (JPEG, PNG or WebP) or a PDF.'); }
-    if (!AI_API_KEY) { return refuse('AI_UNAVAILABLE', 'Document reading is not set up on this server. Set AI_API_KEY and restart it.'); }
-    var response = await fetch(AI_BASE_URL + '/chat/completions', {
+    if (!ANTHROPIC_API_KEY) { return refuse('AI_UNAVAILABLE', 'Document reading is not set up on this server. Set ANTHROPIC_API_KEY and restart it.'); }
+    var response = await fetch(ANTHROPIC_MESSAGES_URL, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + AI_API_KEY },
-        body: JSON.stringify({
-            model: AI_MODEL,
-            temperature: 0,
-            max_tokens: 1400,
-            response_format: { type: 'json_object' },
-            messages: extraction.buildMessages(input, picture)
-        })
+        headers: { 'Content-Type': 'application/json', 'x-api-key': ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
+        body: JSON.stringify(extraction.buildClaudeRequest(input, picture, CLAUDE_MODEL))
     });
     if (!response.ok) {
         return refuse('AI_UNAVAILABLE', 'The document reader did not answer (' + response.status + '). Try again in a moment.');
@@ -116,5 +110,5 @@ var server = http.createServer(function (req, res) {
 });
 
 server.listen(PORT, function () {
-    console.log('Document Intake running on http://localhost:' + PORT + (AI_API_KEY ? '' : ' (set AI_API_KEY to read documents)'));
+    console.log('Document Intake running on http://localhost:' + PORT + (ANTHROPIC_API_KEY ? '' : ' (set ANTHROPIC_API_KEY to read documents with Claude)'));
 });
